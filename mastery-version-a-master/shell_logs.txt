@@ -1,0 +1,500 @@
+   44      new_entry->value = value;
+   45      new_entry->next = impl->buckets[index];
+   46      impl->buckets[index] = new_entry;
+   47      impl->size++;
+   48      
+   49      return true;
+   50  }
+   51  void *ht_get(HashTable *ht, const char *key) {
+   52          return NULL;
+   53      }
+   54      
+   55      HashTableImpl *impl = (HashTableImpl *)ht;
+   56      unsigned long hash = ht_hash_function(key);
+   57      size_t index = hash % impl->capacity;
+   58      
+   59      HTEntry *entry = impl->buckets[index];
+   60      while (entry) {
+   61          if (strcmp(entry->key, key) == 0) {
+   62              return entry->value;
+   63          }
+   64          entry = entry->next;
+   65      }
+   66      
+   67      return NULL;
+   68  }
+   69  bool ht_delete(HashTable *ht, const char *key) {
+   70          return false;
+   71      }
+   72      
+   73      HashTableImpl *impl = (HashTableImpl *)ht;
+   74      unsigned long hash = ht_hash_function(key);
+   75      size_t index = hash % impl->capacity;
+   76      
+   77      HTEntry *entry = impl->buckets[index];
+   78      HTEntry *prev = NULL;
+   79      
+   80      while (entry) {
+   81          if (strcmp(entry->key, key) == 0) {
+   82              if (prev) {
+   83                  prev->next = entry->next;
+   84              } else {
+   85                  impl->buckets[index] = entry->next;
+   86              }
+   87              
+   88              free(entry->key);
+   89              if (impl->free_value && entry->value) {
+   90                  impl->free_value(entry->value);
+   91              }
+   92              free(entry);
+   93              impl->size--;
+   94              return true;
+   95          }
+   96          prev = entry;
+   97          entry = entry->next;
+   98      }
+   99      
+  100      return false;
+  101  }
+  102  size_t ht_size(HashTable *ht) {
+  103          return 0;
+  104      }
+  105      
+  106      HashTableImpl *impl = (HashTableImpl *)ht;
+  107      return impl->size;
+  108  git pull
+  109  make clean
+  110  make all
+  111  make test_hashtable
+  112  git pull
+  113  make clean
+  114  make all
+  115  make test_hashtable
+  116  git pull
+  117  make clean
+  118  make all
+  119  git pull
+  120  make clean
+  121  make all
+  122  make test_hashtable
+  123  make clean
+  124  make all
+  125  make test_week4
+  126  git pull
+  127  git pull
+  128  make clean
+  129  make all
+  130  git pull
+  131  make clean
+  132  make all
+  133  make test_week4
+  134  git pull
+  135  make clean
+  136  make all
+  137  make test_week4
+  138  git pull
+  139  make clean
+  140  make all
+  141  make test_week4
+  142  git pull
+  143  make clean
+  144  make all
+  145  make test_week4
+  146  git pull
+  147  git pull
+  148  make clean
+  149  make all
+  150  make test_week4
+  151  git pull
+  152  make clean
+  153  make all
+  154  make test_week4
+  155  git pull
+  156  make clean
+  157  make all
+  158  make test_week4
+  159  git pull
+  160  make clean
+  161  make all
+  162  make test_week4
+  163  logout
+  164  git clone mm-lab-Anand0118
+  165  git clone https://github.com/cs429-sp2026/mm-lab-Anand0118
+  166  git clone https://github.com/cs429-sp2026/mm-lab-Anand0118
+  167  cd mm-lab-Anand0118
+  168  cd mm-lab-Anand0118
+  169  git pull
+  170  make clean
+  171  make all
+  172  make
+  173  git pull
+  174  git pull
+  175  make
+  176  git pull
+  177  make
+  178  cd mm-lab-Anand0118
+  179  git pull
+  180  make
+  181  git pull
+  182  make
+  183  git pull
+  184  make
+  185  make
+  186  make clean
+  187  make
+  188  make heap_runner
+  189  ./heap_runner
+  190  git pull
+  191  make heap_runner
+  192  ./heap_runner
+  193  make
+  194  ./runner -f traces/short1.rep
+  195  python3 driver.py -w1
+  196  git pull
+  197  make heap_runner
+  198  ./heap_runner
+  199  make
+  200  ./heap_runner
+  201  ./runner -f traces/short1.rep
+  202  ./runner -r traces/short1.rep
+  203  python3 driver.py -w1
+  204  git pull
+  205  make
+  206  python3 driver.py -w1
+  207  make
+  208  ./runner traces/week1/short1.rep
+  209  ./runner -r traces/week1/short1.rep
+  210  ./runner -r traces/week1/short2.rep
+  211  ./runner -r traces/week1/short1-bal.rep
+  212  make
+  213  make clean
+  214  make all
+  215  make
+  216  python3 driver.py -w1
+  217  make
+  218  make clean
+  219  make
+  220  make
+  221  make all
+  222  make
+  223  python3 driver.py -w1
+  224  ./runner -r traces/week1/short1-bal.rep
+  225  cd mm-lab-Anand0118
+  226  make
+  227  python3 driver.py -w1
+  228  make
+  229  make clean
+  230  make
+  231  python3 driver.py -w1
+  232  git pull
+  233  make
+  234  git pull
+  235  make
+  236  python3 driver.py -w1
+  237  make
+  238  python3 driver.py -w1
+  239  make clean
+  240  make all
+  241  python3 driver.py -w1
+  242  make
+  243  python3 driver.py -w1
+  244  make
+  245  python3 driver.py -w1
+  246  cd mm-lab-Anand0118
+  247  git pull
+  248  cd mm-lab-Anand0118
+  249  git pull
+  250  git pull
+  251  make
+  252  ./bump_test
+  253  python3 driver.py
+  254  git pull
+  255  ./bump_test
+  256  python3 driver.py
+  257  git pull
+  258  make
+  259  python3 driver.py
+  260  git pull
+  261  make
+  262  python3 driver.py
+  263  git pull
+  264  make
+  265  ./runner -c traces/week1/short1.rep
+  266  ./runner -c -v traces/week1/short1.rep   # verbose output
+  267  ./bump_test
+  268  python3 driver.py
+  269  git pull
+  270  make
+  271  git pull
+  272  make
+  273  git pull
+  274  make
+  275  python3 driver.py
+  276  git pull
+  277  make
+  278  python3 driver.py
+  279  git pull
+  280  make
+  281  git pull
+  282  make
+  283  python3 driver.py
+  284  git pull
+  285  make
+  286  python3 driver.py
+  287  git pull
+  288  make
+  289  python3 driver.py
+  290  git pull
+  291  make
+  292  python3 driver.py
+  293  git pull
+  294  make
+  295  python3 driver.py
+  296  git pull
+  297  make
+  298  python3 driver.py
+  299  git pull
+  300  make
+  301  python3 driver.py
+  302  git pull
+  303  cd mm-lab-Anand0118
+  304  git pull
+  305  make clean
+  306  make
+  307  python3 driver.py
+  308  git pull
+  309  make clean
+  310  make
+  311  python3 driver.py
+  312  git pull
+  313  make clean
+  314  make
+  315  python3 driver.py
+  316  ./heap_runner
+  317  git pull
+  318  make clean
+  319  make
+  320  python3 driver.py
+  321  git pull
+  322  git pull
+  323  make clean
+  324  make
+  325  python3 driver.py
+  326  python3 driver.py
+  327  python3 driver.py
+  328  git pull
+  329  make clean
+  330  make
+  331  python3 driver.py
+  332  git pull
+  333  git pull
+  334  make clean
+  335  make
+  336  python3 driver.py
+  337  git pull
+  338  make clean
+  339  make
+  340  python3 driver.py
+  341  python3 driver.py
+  342  make clean
+  343  make
+  344  python3 driver.py
+  345  python3 driver.py
+  346  python3 driver.py
+  347  python3 driver.py
+  348  python3 driver.py
+  349  python3 driver.py
+  350  git pull
+  351  make clean
+  352  make
+  353  python3 driver.py
+  354  python3 driver.py
+  355  git pull
+  356  make clean
+  357  make
+  358  git pull
+  359  make clean
+  360  make
+  361  python3 driver.py
+  362  git clone
+  363  git remote -v
+  364  trike
+  365  make trike
+  366  make clean
+  367  make all
+  368  make trike
+  369  git clone
+  370  git clone https://github.com/cs429-sp2026/se-lab-anand-julapalli-and-abhi-malempati
+  371  git pull
+  372  cd se-lab-anand-julapalli-and-abhi-malempati
+  373  git pull
+  374  make week1
+  375  bin/test-hw
+  376  make EXEC
+  377  $(BIN_DIR)/sb
+  378  make $(BIN_DIR)/sb
+  379  (BIN_DIR)/sb
+  380  make (BIN_DIR)/sb
+  381  $(BIN_DIR)/sb
+  382  EXEC
+  383  	mkdir -p $(BIN_DIR)
+  384  mkdir -p $(BIN_DIR)
+  385  make subway
+  386  bin/sb
+  387  bin/sb -i testcases/catdel.trace
+  388  make cheba
+  389  gdb bin/sb
+  390  make subway
+  391  make potbelly
+  392  gdb
+  393  make potbelly
+  394  gdb bin/sb
+  395  make snarfs
+  396  make potbelly
+  397  gdb run -i testcases/catdel.trace
+  398  gdb bin/sb
+  399  make snarfs
+  400  make potbelly
+  401  make clean
+  402  make snarfs
+  403  make potbelly
+  404  gdb bin/sb
+  405  make snargs
+  406  make snarfs
+  407  make potbelly
+  408  gdb bin/sb
+  409  make snarfs
+  410  make potbelly
+  411  make cheba
+  412  chmod +x ref_sb
+  413  make cheba
+  414  git clone git@github.com:Anand0118/CLTP-Practice.git
+  415  git clone git@github.com:Anand0118/CLTP-Practice.git
+  416  ssh-keygen -t ed25519 -C "your_email@example.com"
+  417  Get-Content C:\Users\YourUsername\.ssh\id_ed25519.pub | Set-Clipboard
+  418  Get-Content $HOME\.ssh\id_ed25519.pub
+  419  type $HOME\.ssh\id_ed25519.pub
+  420  cat /u/anandj18/.ssh/id_ed25519.pub
+  421  git clone git@github.com:Anand0118/CLTP-Practice.git
+  422  make cobra
+  423  make stitch
+  424  bin/second_trie
+  425  ls -a
+  426  cd Makefile
+  427  cd mastery-version-alpha-master
+  428  make cobra
+  429  make lilo
+  430  gdb bin/second_trie
+  431  ./bin/second_trie
+  432  bin/second_trie
+  433  gdb nin/second_trie
+  434  gdb bin/second_trie
+  435  make nany
+  436  make cobra
+  437  make stitch
+  438  make nani
+  439  chmod +x ./trie_ref
+  440  make nani
+  441  make cobra
+  442  make stitch
+  443  make nani
+  444  gdb bin/second_trie
+  445  gdb bin/second_trie
+  446  make cobra
+  447  make lilo
+  448  gdb bin/second_trie
+  449  make cobra
+  450  make lilo
+  451  make cobra
+  452  make lilo
+  453  make nani
+  454  history
+  455  history > shell_logs.txt
+  456  cd ..
+  457  rm -f master-version-alpha-master
+  458  git config --global user.name "Your Name"
+  459  git config --global user.name Anand Julapali
+  460  git config --global user.email anand118@live.com
+  461  git config --global user.name "Your Name"
+  462  git config --global user.name Anand Julapalli
+  463  rm -rf master-version-alpha-master
+  464  rm -rf mastery-version-alpha-master/
+  465  git clone git@github.com:Anand0118/CLTP-Practice-2.git
+  466  git clone git@github.com:Anand0118/CLTP-Practice-3.git
+  467  ./bin/second_true
+  468  ./bin/second_trie
+  469  bin/second_trie
+  470  make nalo
+  471  bin/second_trie
+  472  ./bin/second_trie
+  473  /bin/second_trie
+  474  make maui
+  475  make nalo
+  476  make maui
+  477  bin/second_trie
+  478  gdb bin/second_trie
+  479  make nalo
+  480  make maui
+  481  make nalo
+  482  make maui
+  483  make tamatoa
+  484  chmod +x ./trie_ref
+  485  make tamatoa
+  486  make nalo
+  487  make maui
+  488  make tamatoa
+  489  make nalo
+  490  make maui
+  491  make tamatoa
+  492  gdb bin/second_true
+  493  gdb bin/second_trie
+  494  make nalo
+  495  make maui
+  496  gdb bin/second_trie
+  497  make nalo
+  498  make maui
+  499  gdb bin/second_trie
+  500  make tamatoa
+  501  cd mastery-version-a-master
+  502  touch ~/.gdbinit
+  503  set history save on ~/.gdbinit
+  504  make clean
+  505  make debug
+  506  make check
+  507  touch ~/.gdbinit
+  508  echo set history save on
+  509  echo "set history save on" < ~/.gdbinit
+  510  echo "set history save on" > ~/.gdinit
+  511  make clean
+  512  make debug
+  513  make check
+  514  chmod +x ./mini_ci_reference
+  515  make check
+  516  gdb mini_ci
+  517  mini_ci
+  518  ./mini_ci
+  519  gdb mini_ci
+  520  make clean
+  521  make debug
+  522  make check
+  523  gdb mini_ci
+  524  make clean
+  525  make debug
+  526  make check
+  527  gdb mini_ci
+  528  make clean
+  529  make debug
+  530  make check
+  531  gdb mini_ci
+  532  make clean
+  533  make debug
+  534  make check
+  535  make cleanq
+  536  make clean
+  537  make debug
+  538  gdb mini_ci
+  539  make clean
+  540  make debug
+  541  make check
+  542  history
+  543  history > shell_logs.txt
